@@ -13,12 +13,25 @@ class MarvelService {   // не наследуем класс компонент
         return await res.json();
     }
 
-    getAllCharacters = () => {
-        return this.getResource(`${this._apiBase}characters?limit=9&${this._apiKey}`);
+    getAllCharacters = async () => {
+        const res = await this.getResource(`${this._apiBase}characters?limit=9&${this._apiKey}`);
+        return res.data.results.map(this._transformCharacter) // в итоге здесь сформируется массив с объектами
     }
 
-    getCharacter = (id) => {
-        return this.getResource(`${this._apiBase}characters/${id}?${this._apiKey}`);
+    getCharacter = async (id) => {
+        const res = await this.getResource(`${this._apiBase}characters/${id}?${this._apiKey}`); // этот результат мы получим не сразу, так как функция асинхронная
+        return this._transformCharacter(res.data.results[0]); // возвращаем уже трансформирвованный объект - только с теми данными, которые нам нужны
+    }
+
+    _transformCharacter = (char) => { // максимально не менять эту функцию!!!
+        // когда из апи получаем данные и не все нам нужны, мы их трансформируем . То есть получаем объект (огромный) и возвращаем объект (то, что нам нужно)
+        return {
+            name: char.name,
+            description: char.description,
+            thumbnail: char.thumbnail.path + '.' + char.thumbnail.extension,
+            homepage: char.urls[0].url,
+            wiki: char.urls[1].url
+        }
     }
 }   
 
