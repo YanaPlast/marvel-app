@@ -7,11 +7,6 @@ import Spinner from "../spinner/Spinner";
 import ErrorMessage from "../errorMessage/ErrorMessage";
 
 class RandomChar extends Component {
-    constructor(props) {
-        //если метод нужно вызвать по умолчанию при загрузке страницы - его можно передать в конструктор
-        super(props);
-        this.updateChar(); //вызываем при инициализации объекта. Но вызывать методы, особенно которые обращаются к серверу из конструктора - значит обращаться ещё до того, как была построена верстка. Очень плохая практика
-    }
 
     state = {
         char: {},
@@ -21,6 +16,16 @@ class RandomChar extends Component {
 
     //создаем экземпляр класса
     marvelService = new MarvelService();
+
+    componentDidMount () {
+        this.updateChar(); // первчиное построение компонента
+        this.timerId = setInterval(this.updateChar, 10000)
+
+    }
+
+    componentWillUnmount () {
+        clearInterval(this.timerId);
+    }
 
     onCharLoaded = (char) => {
         this.setState({
