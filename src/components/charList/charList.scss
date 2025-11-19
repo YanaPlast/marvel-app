@@ -40,4 +40,13 @@
         text-transform: uppercase;
         color: #fff;
     }
+
+    &__list.list-centered {
+        .char__grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    }
 }
+

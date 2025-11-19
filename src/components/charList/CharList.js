@@ -1,8 +1,9 @@
 import { Component } from "react";
-import './charList.scss';
 import MarvelService from "../../services/MarvelService";
 import Spinner from "../spinner/Spinner";
 import ErrorMessage from "../errorMessage/ErrorMessage";
+
+import './charList.scss';
 
 class CharList extends Component {
 
@@ -27,7 +28,7 @@ class CharList extends Component {
 
     onCharsLoaded = (chars) => {
         this.setState({
-            chars: chars,
+            chars,
             loading: false
         })
     }
@@ -44,13 +45,25 @@ class CharList extends Component {
         const errorMessage = error ? <ErrorMessage /> : null;
         const spinner = loading ? <Spinner /> : null;
 
-        const charsList = chars.map((char, i) => {
-            const {name, thumbnail, homepage} = char;
+        //класс для выравнивания спиннера или ошибки по центру контейнера
+        let centeredClass = 'char__list';
+
+        if(errorMessage || spinner) {
+            centeredClass = 'char__list list-centered'
+        }
+
+        const charsList = chars.map((char) => {
+            const {id, name, thumbnail, homepage} = char;
+
+            let imgStyle = {'objectFit' : 'cover'};
+            if (thumbnail === 'http://i.annihil.us/u/prod/marvel/i/mg/b/40/image_not_available.jpg') {
+                imgStyle = {'objectFit' : 'contain'};
+            }
 
             return (
-                    <li className="char__item" key={i}>
+                    <li className="char__item" key={id}>
                         <a href={homepage}>
-                            <img src={thumbnail} alt="abyss"/>
+                            <img src={thumbnail} alt={name} style={imgStyle}/>
                             <div className="char__name">{name}</div>
                         </a>
                     </li>            
@@ -58,8 +71,8 @@ class CharList extends Component {
         });
 
         return (
-            <div className="char__list">
-                <ul className="char__grid">
+            <div className={centeredClass}>
+                <ul className="char__grid" >
                     { spinner }
                     { errorMessage }
                     { charsList }

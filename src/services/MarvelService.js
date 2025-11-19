@@ -26,6 +26,7 @@ class MarvelService {   // не наследуем класс компонент
     _transformCharacter = (char) => { // максимально не менять эту функцию!!!
         // когда из апи получаем данные и не все нам нужны, мы их трансформируем . То есть получаем объект (огромный) и возвращаем объект (то, что нам нужно)
         return {
+            id: char.id,
             name: char.name,
             description: char.description,
             thumbnail: char.thumbnail.path + '.' + char.thumbnail.extension,

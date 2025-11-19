@@ -33,6 +33,12 @@ class RandomChar extends Component {
         });
     }
 
+    onCharLoading = () => {
+        this.setState({
+            loading: true
+        });
+    }
+
     onError = () => {
         this.setState({
             error: true,
@@ -43,6 +49,8 @@ class RandomChar extends Component {
     updateChar = () => {
         const id = Math.floor(Math.random() * 20) + 1;
         // чтобы предать диапазон - пишем например Math.floor(Math.random() * (999 - 555)) + 1;
+
+        this.onCharLoading();
 
         this.marvelService
             .getCharacter(id)
@@ -102,9 +110,15 @@ const View = ({char}) => {
             description.slice(0, 120) + '...' : description                 
         : 'Про этого персонажа нет краткой информации'
 
+    //для правильного позиционирования изображения, когда нет картинки персонажа
+    let imgStyle = {'objectFit' : 'cover'};
+    if (char.thumbnail === 'http://i.annihil.us/u/prod/marvel/i/mg/b/40/image_not_available.jpg') {
+        imgStyle = {'objectFit' : 'contain'};
+    }
+
     return (
         <div className="randomchar__block">
-            <img src={thumbnail} alt="Random character" className="randomchar__img"/>
+            <img src={thumbnail} alt="Random character" className="randomchar__img" style={imgStyle}/>
             <div className="randomchar__info">
                 <p className="randomchar__name">{name}</p>
                 <p className="randomchar__descr">
