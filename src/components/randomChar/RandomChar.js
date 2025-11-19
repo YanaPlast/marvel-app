@@ -19,8 +19,7 @@ class RandomChar extends Component {
 
     componentDidMount () {
         this.updateChar(); // первчиное построение компонента
-        this.timerId = setInterval(this.updateChar, 10000)
-
+        this.timerId = setInterval(this.updateChar, 10000);
     }
 
     componentWillUnmount () {
@@ -83,7 +82,7 @@ class RandomChar extends Component {
                         Or choose another one
                     </p>
                     <button className="button button__main">
-                        <div className="inner">try it</div>
+                        <div className="inner" onClick={this.updateChar}>try it</div>
                     </button>
                     <img src={mjolnir} alt="mjolnir" className="randomchar__decoration"/>
                 </div>
