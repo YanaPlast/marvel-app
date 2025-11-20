@@ -26,19 +26,22 @@ class RandomChar extends Component {
         clearInterval(this.timerId);
     }
 
-    onCharLoaded = (char) => {
-        this.setState({
-            char: char,  // или сокращенно было бы this.setState({char}), просто char;
-            loading: false
-        });
-    }
-
+    // Метод на время загрузки персонажа
     onCharLoading = () => {
         this.setState({
             loading: true
         });
     }
 
+    // Метод когда данные по персонажу получены
+    onCharLoaded = (char) => {
+        this.setState({
+            char: char,  // или сокращенно было бы this.setState({char}), просто char;
+            loading: false
+        });
+    }
+    
+    // Метод на случай ошибки
     onError = () => {
         this.setState({
             error: true,

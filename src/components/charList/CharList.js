@@ -53,7 +53,7 @@ class CharList extends Component {
         }
 
         const charsList = chars.map((char) => {
-            const {id, name, thumbnail, homepage} = char;
+            const {id, name, thumbnail} = char;
 
             let imgStyle = {'objectFit' : 'cover'};
             if (thumbnail === 'http://i.annihil.us/u/prod/marvel/i/mg/b/40/image_not_available.jpg') {
@@ -61,11 +61,11 @@ class CharList extends Component {
             }
 
             return (
-                    <li className="char__item" key={id}>
-                        <a href={homepage}>
-                            <img src={thumbnail} alt={name} style={imgStyle}/>
-                            <div className="char__name">{name}</div>
-                        </a>
+                    <li className="char__item" 
+                        key={id}
+                        onClick={() => this.props.onCharSelected(id)}>
+                        <img src={thumbnail} alt={name} style={imgStyle}/>
+                        <div className="char__name">{name}</div>
                     </li>            
             )
         });
