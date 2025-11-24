@@ -15,7 +15,6 @@ class MarvelService {   // не наследуем класс компонент
     }
 
     getAllCharacters = async (offset = this._baseOffset) => {
-        console.log('offset in services', offset);
         const res = await this.getResource(`${this._apiBase}characters?limit=9&offset=${offset}&${this._apiKey}`);
         return res.data.results.map(this._transformCharacter) // в итоге здесь сформируется массив с объектами
     }
