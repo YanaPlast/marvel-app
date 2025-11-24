@@ -9,14 +9,26 @@ class CharList extends Component {
 
     state = {
         chars: [],
-        loading: true,
-        error: false
+        loading: true, // при первичной загрузке
+        error: false,
+        newItemLoading: false, // вызывается вручную при вызове onRequest
+        offset: 0,
+        charEnded: false,
     }
 
     marvelService = new MarvelService();
 
     componentDidMount () {
-        this.updateCharsList(); // первчиное построение компонента
+        this.onRequest(); // первчиное построение компонента
+    }
+
+    onRequest = (offset) => {
+        console.log(offset)
+        this.onCharsLoading();
+        this.marvelService
+            .getAllCharacters(offset)
+            .then(this.onCharsLoaded)
+            .catch(this.onError);
     }
 
     updateCharsList = () => {
@@ -26,11 +38,28 @@ class CharList extends Component {
             .catch(this.onError);
     }
 
-    onCharsLoaded = (chars) => {
+    onCharsLoading = () => {
         this.setState({
-            chars,
-            loading: false
+            newItemLoading: true
         })
+    }
+
+    onCharsLoaded = (newChars) => {
+        let ended = false;
+
+        if(newChars.length < 9) {
+            ended = true;
+        }
+
+        this.setState(({chars, offset}) => ( // круглая скобка значит, что мы возвращаем объект. Это тот chars , который был в предыдущем стейте
+            {
+                chars: [...chars, ...newChars], // тут стейт зависит от предыдущего стейта. К тому, что было, добавляем новые элементы, пришедшие с сервера, немутируя при этом стейт
+                loading: false,
+                newItemLoading: false,
+                offset: offset + 9,
+                charEnded: ended
+            }
+        ))
     }
 
     onError = () => {
@@ -41,7 +70,7 @@ class CharList extends Component {
     }
 
     render () {
-        const { chars, loading, error } = this.state;
+        const { chars, loading, error, offset, newItemLoading, charEnded } = this.state;
         const errorMessage = error ? <ErrorMessage /> : null;
         const spinner = loading ? <Spinner /> : null;
 
@@ -78,7 +107,12 @@ class CharList extends Component {
                     { charsList }
                 </ul>
 
-                <button className="button button__main button__long">
+                <button 
+                    className="button button__main button__long"
+                    disabled={this.state.newItemLoading}
+                    onClick={() => {this.onRequest(offset)}}
+                    style={{'display': charEnded ? 'none' : 'block'}}
+                    >
                     <div className="inner">load more</div>
                 </button>
 

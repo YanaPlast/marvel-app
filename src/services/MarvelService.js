@@ -2,6 +2,7 @@ class MarvelService {   // не наследуем класс компонент
     
     _apiBase = 'https://marvel-server-zeta.vercel.app/'; // начало названия свойства с нижнего подчеркивания говорит о том, что его значение менять запрещено
     _apiKey = 'apikey=d4eecb0c66dedbfae4eab45d312fc1df';
+    _baseOffset = 0;
 
     getResource = async (url) => {
         let res = await fetch(url);
@@ -13,8 +14,9 @@ class MarvelService {   // не наследуем класс компонент
         return await res.json();
     }
 
-    getAllCharacters = async () => {
-        const res = await this.getResource(`${this._apiBase}characters?limit=9&${this._apiKey}`);
+    getAllCharacters = async (offset = this._baseOffset) => {
+        console.log('offset in services', offset);
+        const res = await this.getResource(`${this._apiBase}characters?limit=9&offset=${offset}&${this._apiKey}`);
         return res.data.results.map(this._transformCharacter) // в итоге здесь сформируется массив с объектами
     }
 

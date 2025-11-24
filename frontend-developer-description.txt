@@ -1,0 +1,51 @@
+Frontend Developer Position Description
+
+Position: Frontend Developer
+Location: Web Studio
+Employment Type: Full-time
+
+Job Summary:
+We are looking for a skilled Frontend Developer to join our creative web studio team. The ideal candidate will be responsible for building websites from scratch and maintaining existing projects on Bitrix and Laravel platforms. You will work closely with designers, backend developers, and project managers to deliver high-quality web solutions that meet client requirements.
+
+Key Responsibilities:
+• Develop responsive, user-friendly websites from scratch using modern frontend technologies
+• Maintain and update existing projects built on Bitrix and Laravel platforms
+• Collaborate with design team to implement UI/UX designs with precision
+• Optimize websites for maximum speed and scalability
+• Ensure cross-browser compatibility and responsive design
+• Write clean, maintainable, and well-documented code
+• Participate in code reviews and contribute to team knowledge sharing
+• Troubleshoot and fix bugs in existing websites
+• Stay up-to-date with latest frontend development trends and best practices
+• Work with version control systems (Git) for code management
+• Communicate effectively with project managers and clients to understand requirements
+
+Required Skills and Qualifications:
+• Proficiency in HTML5, CSS3, JavaScript (ES6+)
+• Experience with modern frontend frameworks (React, Vue.js, or Angular)
+• Familiarity with Bitrix and Laravel platforms
+• Understanding of RESTful APIs and asynchronous requests
+• Knowledge of responsive design principles and mobile-first approach
+• Experience with preprocessors like SASS or LESS
+• Understanding of build tools like Webpack, Gulp, or Grunt
+• Familiarity with version control systems (Git)
+• Knowledge of browser testing and debugging
+• Understanding of SEO principles and best practices
+• Ability to work with design tools like Figma, Photoshop, or Sketch
+• Strong problem-solving skills and attention to detail
+• Good communication skills in Russian
+
+Preferred Qualifications:
+• Experience with CMS platforms (Bitrix, Laravel)
+• Knowledge of backend technologies (PHP, Node.js)
+• Understanding of database concepts
+• Experience with performance optimization techniques
+• Portfolio of completed projects
+
+What We Offer:
+• Creative and dynamic work environment in a web studio
+• Opportunity to work on diverse projects for various clients
+• Professional growth and skill development
+• Competitive salary based on experience
+• Flexible working hours
+• Collaborative team environment
