@@ -70,6 +70,18 @@ class CharList extends Component {
         })
     }
 
+    itemRefs = [];
+
+    setRef = (ref) => {
+        this.itemRefs.push(ref);
+    }
+
+    focusOnItem = (id) => {
+        this.itemRefs.forEach(ref => ref.classList.remove('char__item_selected'));
+        this.itemRefs[id].classList.add('char__item_selected');
+        this.itemRefs[id].focus();
+    }
+
     render () {
         const { chars, loading, error, offset, charEnded } = this.state;
         const errorMessage = error ? <ErrorMessage /> : null;
@@ -82,7 +94,7 @@ class CharList extends Component {
             centeredClass = 'char__list list-centered'
         }
 
-        const charsList = chars.map((char) => {
+        const charsList = chars.map((char, i) => {
             const {id, name, thumbnail} = char;
 
             let imgStyle = {'objectFit' : 'cover'};
@@ -92,8 +104,14 @@ class CharList extends Component {
 
             return (
                     <li className="char__item" 
+                        tabIndex={0}
                         key={id}
-                        onClick={() => this.props.onCharSelected(id)}>
+                        ref={this.setRef}
+                        onClick={() => {
+                            this.props.onCharSelected(id);
+                            this.focusOnItem(i); 
+                        }}
+                    >
                         <img src={thumbnail} alt={name} style={imgStyle}/>
                         <div className="char__name">{name}</div>
                     </li>            
